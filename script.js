@@ -5,6 +5,8 @@ function jatek(playerChoice) {
     let valasztasok = ["ko", "papir", "ollo"];
     let random = Math.floor(Math.random() * 3);
 
+    document.getElementById("resigomb").style.visibility = "";
+
     document.getElementById("koImg").style.borderWidth = "0px";
     document.getElementById("papirImg").style.borderWidth = "0px";
     document.getElementById("olloImg").style.borderWidth = "0px";
@@ -45,4 +47,39 @@ function jatek(playerChoice) {
         console.log("döntetlen......")
         document.getElementById("eredmenyKiir").innerHTML = "Döntetlen...."
     }
+
+    if (userPoint == "10") {
+        document.getElementById("eredmenyKiir").innerHTML = "Végleg nyertél, 10 pontot szereztél. Kattints az újrakezdés gombra, ha szeretnél még játszani."
+        document.getElementById('koImg').onclick = null;
+        document.getElementById('papirImg').onclick = null;
+        document.getElementById('olloImg').onclick = null;
+        document.getElementById("koImg").style.borderWidth = "0px";
+        document.getElementById("papirImg").style.borderWidth = "0px";
+        document.getElementById("olloImg").style.borderWidth = "0px";
+
+    }
+    else if (computerPoint == "10") {
+        document.getElementById("eredmenyKiir").innerHTML = "Nyert a gép, 10 pontot szerzett. Kattints az újrakezdés gombra, ha szeretnél még játszani."
+        document.getElementById('koImg').onclick = null;
+        document.getElementById('papirImg').onclick = null;
+        document.getElementById('olloImg').onclick = null;
+        document.getElementById("koImg").style.borderWidth = "0px";
+        document.getElementById("papirImg").style.borderWidth = "0px";
+        document.getElementById("olloImg").style.borderWidth = "0px";
+    }
+}
+
+function Ujrainditas() {
+    userPoint = 0;
+    computerPoint = 0;
+    document.getElementById("tePontod").innerHTML = userPoint;
+    document.getElementById("gepPontja").innerHTML = computerPoint;
+    document.getElementById("koImg").style.borderWidth = "0px";
+    document.getElementById("papirImg").style.borderWidth = "0px";
+    document.getElementById("olloImg").style.borderWidth = "0px";
+    document.getElementById("eredmenyKiir").innerHTML = "";
+}
+
+function Regisztracio() {
+
 }

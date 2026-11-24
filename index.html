@@ -32,7 +32,24 @@
 
         <h3>Gép pontja</h3>
         <p id="gepPontja">0</p>
+    
+        <button id="resigomb" onclick="Ujrainditas()" style="visibility: hidden;">Újraindítás</button>
+  
+        <section>
+            <div class="input-group">
+                <label for="username">Játékos neve:</label>
+                <input type="text" id="username" placeholder="PéldaRobika2011">
+            </div>
+            <div class="input-group">
+                <label for="email">E-mail cím:</label>
+                <input type="email" id="email" placeholder="pelda@magyarorszag.hu">
+            </div>
+
+            <button onclick="Regisztracio()">Játék indítása</button>
+        </section>
     </div>
+
+    
 
     <script src="script.js"></script>
 </body>
