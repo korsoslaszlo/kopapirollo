@@ -81,5 +81,5 @@ function Ujrainditas() {
 }
 
 function Regisztracio() {
-
+    
 }
