@@ -126,8 +126,3 @@ function Regisztracio() {
         regHiba.style.color = "green";
     }
 }
-
-
-jatekosNevLabel
-
-const jatekosNevLabel = document.getElementById("jatekosNevLabel");
