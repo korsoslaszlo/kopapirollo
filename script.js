@@ -9,28 +9,40 @@ function jatek(playerChoice) {
         return;
     }
 
+    
+
     let valasztasok = ["ko", "papir", "ollo"];
     let random = Math.floor(Math.random() * 3);
 
-    document.getElementById("resigomb").style.visibility = "";
+    const resigomb = document.getElementById("resigomb");
+    const koImg = document.getElementById("koImg");
+    const papirImg = document.getElementById("papirImg");
+    const olloImg = document.getElementById("olloImg");
+    
+    const eredmenykep = document.getElementById("eredmenykep");
+    const eredmenyKiir = document.getElementsByName("eredmenyKiir");
+    const gepPontja = document.getElementById("gepPontja");
+    const tePontod = document.getElementById("tePontod");
 
-    document.getElementById("koImg").style.borderWidth = "0px";
-    document.getElementById("papirImg").style.borderWidth = "0px";
-    document.getElementById("olloImg").style.borderWidth = "0px";
+    resigomb.style.visibility = "";
+
+    koImg.style.borderWidth = "0px";
+    papirImg.style.borderWidth = "0px";
+    olloImg.style.borderWidth = "0px";
 
     if (playerChoice == "ko") {
-        document.getElementById("koImg").style.borderWidth = "2px";
+        koImg.style.borderWidth = "2px";
     }
     else if (playerChoice == "papir") {
-        document.getElementById("papirImg").style.borderWidth = "2px";
+        papirImg.style.borderWidth = "2px";
     }
     else {
-        document.getElementById("olloImg").style.borderWidth = "2px";
+        olloImg.style.borderWidth = "2px";
     }
 
     let computerChoice = valasztasok[random];
 
-    document.getElementById("eredmenykep").src = `img/${computerChoice}.png`
+    eredmenykep.src = `img/${computerChoice}.png`
 
     console.log(computerChoice)
 
@@ -39,42 +51,50 @@ function jatek(playerChoice) {
         || (playerChoice == "ollo" && computerChoice == "ko")) {
         computerPoint++;
         console.log("comp:" + computerPoint);
-        document.getElementById("eredmenyKiir").innerHTML = "A gép nyert. haha";
-        document.getElementById("gepPontja").innerHTML = computerPoint;
+        eredmenyKiir.innerHTML = "A gép nyert. haha";
+        gepPontja.innerHTML = computerPoint;
     }
     else if ((playerChoice == "ko" && computerChoice == "ollo")
         || (playerChoice == "papir" && computerChoice == "ko")
         || (playerChoice == "ollo" && computerChoice == "papir")) {
         userPoint++;
         console.log("user:" + userPoint)
-        document.getElementById("eredmenyKiir").innerHTML = jatekosNeve + " nyert, gratulalok.";
-        document.getElementById("tePontod").innerHTML = userPoint;
+        eredmenyKiir.innerHTML = jatekosNeve + " nyert, gratulalok.";
+        tePontod.innerHTML = userPoint;
     }
     else {
         console.log("döntetlen......")
-        document.getElementById("eredmenyKiir").innerHTML = "Döntetlen...."
+        eredmenyKiir.innerHTML = "Döntetlen...."
     }
 
     if (userPoint == "10") {
-        document.getElementById("eredmenyKiir").innerHTML = "Végleg nyertél, 10 pontot szereztél. Kattints az újrakezdés gombra, ha szeretnél még játszani."
+        eredmenyKiir.innerHTML = "Végleg nyertél, 10 pontot szereztél. Kattints az újrakezdés gombra, ha szeretnél még játszani."
         jatekAktiv = false;
 
     }
     else if (computerPoint == "10") {
-        document.getElementById("eredmenyKiir").innerHTML = "Nyert a gép, 10 pontot szerzett. Kattints az újrakezdés gombra, ha szeretnél még játszani.";
+        eredmenyKiir.innerHTML = "Nyert a gép, 10 pontot szerzett. Kattints az újrakezdés gombra, ha szeretnél még játszani.";
         jatekAktiv = false;
     }
 }
 
 function Ujrainditas() {
+    const koImg = document.getElementById("koImg");
+    const papirImg = document.getElementById("papirImg");
+    const olloImg = document.getElementById("olloImg");
+
+    const eredmenyKiir = document.getElementById("eredmenyKiir");
+    const gepPontja = document.getElementById("gepPontja");
+    const tePontod = document.getElementById("tePontod");
+
     userPoint = 0;
     computerPoint = 0;
-    document.getElementById("tePontod").innerHTML = userPoint;
-    document.getElementById("gepPontja").innerHTML = computerPoint;
-    document.getElementById("koImg").style.borderWidth = "0px";
-    document.getElementById("papirImg").style.borderWidth = "0px";
-    document.getElementById("olloImg").style.borderWidth = "0px";
-    document.getElementById("eredmenyKiir").innerHTML = "";
+    tePontod.innerHTML = userPoint;
+    gepPontja.innerHTML = computerPoint;
+    koImg.style.borderWidth = "0px";
+    papirImg.style.borderWidth = "0px";
+    olloImg.style.borderWidth = "0px";
+    eredmenyKiir.innerHTML = "";
     
     if (jatekosNeve !== "") {
     jatekAktiv = true;
@@ -85,19 +105,29 @@ function Regisztracio() {
     const nevRegex = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!document.getElementById("username").value.trim().match(nevRegex)) {
-        document.getElementById("regHiba").textContent = "A név csak betűket tartalmazhat és 8-20 karakter hosszú lehet!";
-        document.getElementById("regHiba").style.color = "red";
+    const username = document.getElementById("username");
+    const email = document.getElementById("email");
+    const jatekosNevLabel = document.getElementById("jatekosNevLabel");
+    const regHiba = document.getElementById("regHiba");
+
+    if (!username.value.trim().match(nevRegex)) {
+        regHiba.textContent = "A név csak betűket tartalmazhat és 8-20 karakter hosszú lehet!";
+        regHiba.style.color = "red";
     } 
-    else if (!document.getElementById("email").value.trim().match(emailRegex)) {
-        document.getElementById("regHiba").textContent = "Hibás e-mail formátum!";
-        document.getElementById("regHiba").style.color = "red";
+    else if (!email.value.trim().match(emailRegex)) {
+        regHiba.textContent = "Hibás e-mail formátum!";
+        regHiba.style.color = "red";
     } 
     else {
-        jatekosNeve = document.getElementById("username").value.trim();
+        jatekosNeve = username.value.trim();
         jatekAktiv = true;
-        document.getElementById("jatekosNevLabel").innerHTML = jatekosNeve + " pontja";
-        document.getElementById("regHiba").textContent = "Sikeres regisztráció! Válassz egy képet a játékhoz!";
-        document.getElementById("regHiba").style.color = "green";
+        jatekosNevLabel.innerHTML = jatekosNeve + " pontja";
+        regHiba.textContent = "Sikeres regisztráció! Válassz egy képet a játékhoz!";
+        regHiba.style.color = "green";
     }
 }
+
+
+jatekosNevLabel
+
+const jatekosNevLabel = document.getElementById("jatekosNevLabel");
