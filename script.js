@@ -20,7 +20,7 @@ function jatek(playerChoice) {
     const olloImg = document.getElementById("olloImg");
     
     const eredmenykep = document.getElementById("eredmenykep");
-    const eredmenyKiir = document.getElementsByName("eredmenyKiir");
+    const eredmenyKiir = document.getElementById("eredmenyKiir");
     const gepPontja = document.getElementById("gepPontja");
     const tePontod = document.getElementById("tePontod");
 
