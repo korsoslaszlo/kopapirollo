@@ -101,7 +101,7 @@ function Ujrainditas() {
 }
 }
 
-function Regisztracio() {
+function Ellenorzes() {
     const nevRegex = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -125,4 +125,8 @@ function Regisztracio() {
         regHiba.textContent = "Sikeres regisztráció! Válassz egy képet a játékhoz!";
         regHiba.style.color = "green";
     }
+}
+
+function Regisztracio() {
+    let tomb = [];
 }
