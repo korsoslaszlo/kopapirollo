@@ -4,6 +4,10 @@ let jatekAktiv = false;
 let userPoint = 0;
 let computerPoint = 0;
 
+let felhasznalok = [
+        {fnev: "superadmin", femail: "superadmin@admin.hu", nyeresSzam: 0}
+    ];
+
 function jatek(playerChoice) {
     if (jatekAktiv === false) {
         return;
@@ -128,5 +132,8 @@ function Ellenorzes() {
 }
 
 function Regisztracio() {
-    let tomb = [];
+    const username = document.getElementById("username");
+    const email = document.getElementById("email");
+
+    
 }
