@@ -78,7 +78,6 @@ function jatek(playerChoice) {
         for (let i = 0; i < felhasznalok.length; i++) {
             if (felhasznalok[i].fnev == jatekosNeve) {
                 felhasznalok[i].nyeresSzam++;
-                console.log(felhasznalok[i]);
             }
         }
     }
